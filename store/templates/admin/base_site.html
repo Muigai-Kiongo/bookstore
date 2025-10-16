@@ -1,0 +1,15 @@
+{% extends "admin/base_site.html" %}
+{% load static %}
+{% block title %}YAYA Bookstore Admin{% endblock %}
+{% block extrastyle %}
+    {{ block.super }}
+    <link rel="stylesheet" type="text/css" href="{% static 'admin/css/custom_admin.css' %}">
+    <script>
+        document.documentElement.setAttribute('data-theme', 'light');
+      </script>
+{% endblock %}
+{% block branding %}
+  <h1 id="site-name" style="font-family:'Georgia','Times New Roman',serif;color:#a98247;">
+    YAYA Bookstore <span style="font-size:0.7em;color:#b37836;">Admin</span>
+  </h1>
+{% endblock %}

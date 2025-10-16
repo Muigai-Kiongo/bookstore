@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - YAYA Bookstore{% endblock %}
+{% block content %}
+    <style>
+        .dashboard-cards {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+        .dashboard-card {
+            background: #fffaf4;
+            border-radius: 12px;
+            box-shadow: 0 2px 12px #ecd8ab33;
+            flex: 1;
+            min-width: 260px;
+            padding: 1.5rem;
+            border: 1.2px solid #f2e0b7;
+            font-family: 'Georgia', 'Times New Roman', Times, serif;
+            color: #7a4810;
+            transition: box-shadow 0.2s;
+        }
+        .dashboard-card h3 {
+            font-size: 1.12rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: #a98247;
+        }
+        .dashboard-card ul {
+            list-style: none;
+            padding: 0;
+        }
+        .dashboard-card li {
+            margin-bottom: 0.5rem;
+        }
+        .dashboard-card .recent-date {
+            color: #9d7b42;
+            font-weight: 500;
+        }
+        .dashboard-card .recent-amount {
+            font-weight: 600;
+            color: #b37836;
+        }
+        .dashboard-card .wishlist-author {
+            color: #b19a7f;
+            font-style: italic;
+        }
+        .dashboard-card a {
+            display: block;
+            margin-top: 1rem;
+            color: #a98247;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .dashboard-card a:hover, .dashboard-card a:focus {
+            text-decoration: underline;
+            color: #7a4810;
+        }
+        @media (max-width: 850px) {
+            .dashboard-cards { flex-direction: column; gap: 1.2rem; }
+        }
+        .dashboard-error {
+            background: #ffe7b1;
+            color: #b31e1e;
+            border-radius: 10px;
+            border: 1.5px solid #f2e0b7;
+            padding: 1.2em 1em;
+            margin-bottom: 2em;
+            font-family: 'Georgia', 'Times New Roman', Times, serif;
+        }
+    </style>
+    {% if customer %}
+        <h2 style="font-size:1.45rem; font-weight:700; margin-bottom:1.5rem; color:#a98247; font-family: 'Georgia', 'Times New Roman', Times, serif;">
+            Welcome, {{ customer.user.username }}!
+        </h2>
+        <div class="dashboard-cards">
+            <!-- Recent Purchases Card -->
+            <div class="dashboard-card">
+                <h3>Recent Purchases</h3>
+                <ul>
+                    {% for sale in recent_purchases %}
+                        <li>
+                            <span class="recent-date">{{ sale.sale_date|date:"d M Y" }}</span>:
+                            <span class="recent-amount">KES {{ sale.total_amount }}</span>
+                        </li>
+                    {% empty %}
+                        <li>No purchases yet.</li>
+                    {% endfor %}
+                </ul>
+                <a href="{% url 'purchase-history' %}">View all</a>
+            </div>
+            <!-- Notifications Card -->
+            <div class="dashboard-card">
+                <h3>Notifications</h3>
+                <ul>
+                    {% for notif in notifications %}
+                        <li>
+                            {{ notif.message }}
+                            {% if notif.url %}<a href="{{ notif.url }}">Details</a>{% endif %}
+                        </li>
+                    {% empty %}
+                        <li>No new notifications.</li>
+                    {% endfor %}
+                </ul>
+            </div>
+            <!-- Wishlist Card -->
+            <div class="dashboard-card">
+                <h3>Your Wishlist</h3>
+                <ul>
+                    {% for book in wishlist_books %}
+                        <li>
+                            {{ book.title }}{% if book.author %} <span class="wishlist-author">by {{ book.author }}</span>{% endif %}
+                        </li>
+                    {% empty %}
+                        <li>No books in wishlist.</li>
+                    {% endfor %}
+                </ul>
+                <a href="{% url 'book-list' %}">Browse Books</a>
+            </div>
+        </div>
+    {% else %}
+        <div class="dashboard-error">
+            <h3>Customer Profile Not Found</h3>
+            <p>
+                Sorry, we could not find a customer profile linked to your account.<br>
+                Please contact support or ensure you are logged in with the correct account.
+            </p>
+            <a href="{% url 'profile' %}" class="button">Go to Profile</a>
+        </div>
+    {% endif %}
+{% endblock %}

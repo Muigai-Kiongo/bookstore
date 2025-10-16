@@ -1,0 +1,107 @@
+{% extends 'base.html' %}
+{% block title %}Purchase History - YAYA Bookstore{% endblock %}
+{% block content %}
+<style>
+    .ph-container {
+        max-width: 760px;
+        margin: 0 auto;
+        background: #fffaf4;
+        border-radius: 14px;
+        box-shadow: 0 4px 18px #ecd8ab33;
+        border: 1.5px solid #f2e0b7;
+        padding: 2.1rem 2.1rem 1.6rem 2.1rem;
+        color: #7a4810;
+        font-family: 'Georgia', 'Times New Roman', Times, serif;
+        margin-top: 1.2rem;
+    }
+    .ph-title {
+        font-size: 1.45rem;
+        font-weight: 700;
+        color: #a98247;
+        margin-bottom: 1.2rem;
+        letter-spacing: 0.3px;
+    }
+    .ph-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 1.2rem;
+    }
+    .ph-table th, .ph-table td {
+        padding: 0.78rem 0.8rem;
+        border-bottom: 1px solid #f2e0b7;
+        text-align: left;
+        font-size: 1.01rem;
+        word-break: break-word;
+    }
+    .ph-table th {
+        color: #b37836;
+        background: #fffbe8;
+        font-weight: 700;
+        font-size: 1.07rem;
+    }
+    .ph-table tr:last-child td {
+        border-bottom: none;
+    }
+    .ph-amount {
+        font-weight: 600;
+        color: #a98247;
+    }
+    .ph-status {
+        font-weight: 600;
+        padding: 2px 9px;
+        border-radius: 5px;
+        font-size: 0.99em;
+    }
+    .ph-status.PAID { background: #e2f9e2; color: #217341; }
+    .ph-status.PENDING { background: #fffbe8; color: #946328; }
+    .ph-status.CANCELLED, .ph-status.REFUNDED { background: #ffe7b1; color: #b31e1e; }
+    .ph-empty-row {
+        text-align: center;
+        color: #b37836;
+        font-size: 1.1rem;
+        padding: 1.3rem 0;
+    }
+    @media (max-width: 600px) {
+        .ph-container { padding: 1.1rem 0.4rem 0.8rem 0.4rem; }
+        .ph-title { font-size: 1.05rem; }
+        .ph-table th, .ph-table td { padding: 0.41rem 0.4rem; font-size: 0.93rem; }
+    }
+</style>
+<div class="ph-container">
+    <div class="ph-title">Purchase History</div>
+    <table class="ph-table">
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>Books</th>
+                <th>Total Amount</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for purchase in purchases %}
+                <tr>
+                    <td>{{ purchase.sale_date|date:"M d, Y" }}</td>
+                    <td>
+                        {% for item in purchase.saleitem_set.all %}
+                            <span style="display:block;">
+                                {{ item.book.title }}{% if item.quantity > 1 %} <span style="color:#b19a7f;">(x{{ item.quantity }})</span>{% endif %}
+                            </span>
+                        {% endfor %}
+                    </td>
+                    <td class="ph-amount">KES {{ purchase.total_amount }}</td>
+                    <td>
+                        <span class="ph-status {{ purchase.payment_status|upper }}">
+                            {{ purchase.payment_status|title }}
+                        </span>
+                    </td>
+                </tr>
+            {% empty %}
+                <tr>
+                    <td colspan="4" class="ph-empty-row">You have not made any purchases yet.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

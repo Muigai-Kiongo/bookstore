@@ -1,0 +1,200 @@
+{% extends 'base.html' %}
+{% block title %}Profile - YAYA Bookstore{% endblock %}
+{% block content %}
+<div class='profile-main-content book-warm'>
+    <h1 class="profile-title">Your Profile</h1>
+    <h3 class="profile-subtitle">Account Information</h3>
+    <div class="profile-user-data">
+        <p class="profile-info"><strong>Username:</strong> <span class="break-word">{{ user.username }}</span></p>
+        <p class="profile-info"><strong>Email:</strong> <span class="break-word">{{ user.email }}</span></p>
+        <p class="profile-info"><strong>Date Joined:</strong> <span class="break-word">{{ user.date_joined|date:"F j, Y" }}</span></p>
+        {% if customer.contact %}
+            <p class="profile-info"><strong>Contact:</strong> <span class="break-word">{{ customer.contact }}</span></p>
+        {% endif %}
+    </div>
+    <button id="edit-profile-btn" class="profile-btn" style="margin-top:1.3rem; margin-bottom:0.8rem; width:220px;">Edit Profile</button>
+    <form method="post" id="profile-edit-form" class="profile-form-container" style="display:none;">
+        {% csrf_token %}
+        <h2 class="profile-form-title">Edit Profile</h2>
+        {% if user_form.non_field_errors %}
+            <div class="profile-error-message">{{ user_form.non_field_errors }}</div>
+        {% endif %}
+        {% if customer_form.non_field_errors %}
+            <div class="profile-error-message">{{ customer_form.non_field_errors }}</div>
+        {% endif %}
+        <div class="profile-form-group">
+            <label for="{{ user_form.email.id_for_label }}">Email</label>
+            {{ user_form.email }}
+            {% if user_form.email.errors %}
+                <div class="profile-error-message">{{ user_form.email.errors }}</div>
+            {% endif %}
+        </div>
+        <div class="profile-form-group">
+            <label for="{{ customer_form.contact.id_for_label }}">Contact</label>
+            {{ customer_form.contact }}
+            {% if customer_form.contact.errors %}
+                <div class="profile-error-message">{{ customer_form.contact.errors }}</div>
+            {% endif %}
+        </div>
+        <div style="display:flex; gap:0.8rem; margin-top:0.8rem;">
+            <button type="submit" class="profile-btn" style="flex:1;">Save Changes</button>
+            <button type="button" class="profile-btn" id="cancel-edit-btn" style="background:#ecd1a3; color:#7a4810; flex:1;">Cancel</button>
+        </div>
+    </form>
+</div>
+<style>
+    .profile-main-content.book-warm {
+        max-width: 700px;
+        margin: 0 auto;
+        padding: 36px 6vw 28px 6vw;
+        background: linear-gradient(120deg, #fff8e1 60%, #f8ecd7 100%), #fcf7eee5;
+        border-radius: 18px;
+        box-shadow: 0 6px 32px 0 rgba(169,130,71,0.11);
+        border: 1.5px solid #e8d7b5;
+        backdrop-filter: blur(2.5px);
+        -webkit-backdrop-filter: blur(2.5px);
+        transition: box-shadow 0.3s, background 0.3s;
+        width: 100%;
+        min-width: 0;
+        word-break: break-word;
+        color: #7a4810;
+        font-family: 'Georgia', 'Times New Roman', Times, serif;
+    }
+    .profile-title {
+        font-size: 2rem;
+        margin-bottom: 0.5rem;
+        color: #a98247;
+        letter-spacing: 0.5px;
+        font-family: 'Georgia', 'Times New Roman', Times, serif;
+    }
+    .profile-subtitle {
+        font-size: 1.17rem;
+        color: #b37836;
+        margin-bottom: 1.2rem;
+        font-family: 'Georgia', 'Times New Roman', Times, serif;
+    }
+    .profile-user-data { margin-bottom: 1.5rem; }
+    .profile-info {
+        font-size: 1.08rem;
+        margin-bottom: 0.2rem;
+        color: #7a4810;
+        background: rgba(255, 239, 184, 0.19);
+        border-radius: 4px;
+        padding: 3px 12px;
+        word-break: break-word;
+        width: 100%;
+        overflow-wrap: break-word;
+        white-space: normal;
+        box-sizing: border-box;
+        font-family: 'Georgia', 'Times New Roman', Times, serif;
+    }
+    .profile-info .break-word { word-break: break-word; }
+    .profile-form-title {
+        margin-top: 2rem;
+        margin-bottom: 0.8rem;
+        font-size: 1.13rem;
+        font-weight: 600;
+        color: #a98247;
+        letter-spacing: 0.1px;
+        font-family: 'Georgia', 'Times New Roman', Times, serif;
+    }
+    .profile-form-group {
+        margin-bottom: 15px;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        width: 100%;
+    }
+    .profile-form-group label {
+        font-weight: 500;
+        margin-bottom: 2px;
+        color: #946328;
+        font-family: 'Georgia', 'Times New Roman', Times, serif;
+    }
+    .profile-form-group input,
+    .profile-form-group select,
+    .profile-form-group textarea {
+        padding: 8px 7px;
+        border-radius: 5px;
+        border: 1px solid #e7d5b7;
+        font-size: 1rem;
+        background: #fffaf4;
+        color: #7a4810;
+        transition: border-color 0.2s, background 0.2s;
+        width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+        overflow-wrap: break-word;
+        white-space: normal;
+        font-family: 'Georgia', 'Times New Roman', Times, serif;
+    }
+    .profile-form-group input:focus,
+    .profile-form-group select:focus,
+    .profile-form-group textarea:focus {
+        border-color: #c4903c;
+        outline: none;
+        background: #f8ecd7;
+    }
+    .profile-error-message {
+        color: #b31e1e;
+        font-size: 0.92em;
+        margin-top: 4px;
+        background: #fff7f7;
+        border-left: 3px solid #e36e42;
+        border-radius: 3px;
+        padding-left: 6px;
+        word-break: break-word;
+        overflow-wrap: break-word;
+        white-space: normal;
+        font-family: 'Georgia', 'Times New Roman', Times, serif;
+    }
+    .profile-btn {
+        background: linear-gradient(90deg, #b37836 60%, #c4903c 100%);
+        color: white;
+        padding: 11px 0;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 1.08rem;
+        font-weight: 600;
+        margin-top: 8px;
+        transition: background 0.3s;
+        width: 100%;
+        box-shadow: 0 1px 6px 0 rgba(169,130,71,0.11);
+        font-family: 'Georgia', 'Times New Roman', Times, serif;
+    }
+    .profile-btn:hover {
+        background: linear-gradient(90deg, #c4903c 60%, #b37836 100%);
+        color: #fffbe8;
+    }
+    @media (max-width: 900px) {
+        .profile-main-content.book-warm { padding: 18px 3vw 14px 3vw; }
+    }
+    @media (max-width: 700px) {
+        .profile-main-content.book-warm { padding: 10px 2vw; max-width: 99vw; }
+    }
+</style>
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const editBtn = document.getElementById("edit-profile-btn");
+        const editForm = document.getElementById("profile-edit-form");
+        const cancelBtn = document.getElementById("cancel-edit-btn");
+        editBtn.addEventListener("click", function() {
+            editForm.style.display = "block";
+            editBtn.style.display = "none";
+        });
+        cancelBtn.addEventListener("click", function() {
+            editForm.style.display = "none";
+            editBtn.style.display = "inline-block";
+        });
+        // Disable username field if it exists (for safety)
+        var usernameInput = document.querySelector('input[name="username"]');
+        if(usernameInput) {
+            usernameInput.setAttribute('readonly', 'readonly');
+            usernameInput.style.background = "#f3e3c3";
+            usernameInput.style.color = "#bbb";
+            usernameInput.style.cursor = "not-allowed";
+        }
+    });
+</script>
+{% endblock %}

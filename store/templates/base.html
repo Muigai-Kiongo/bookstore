@@ -1,12 +1,249 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>YAYA Bookstore</title>
-</head>
-<body>
-    <h1>YAYA Bookstore</h1>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <title>{% block title %}YAYA Bookstore{% endblock %}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {% block extra_head %}{% endblock %}
+    <style>
+      body {
+        margin: 0;
+        font-family: "Georgia", "Times New Roman", Times, serif;
+        background: linear-gradient(120deg, #fff8e1 0%, #f8ecd7 100%),
+          url("https://images.unsplash.com/photo-1516979187457-637abb4f9353?auto=format&fit=crop&w=1500&q=80")
+            center/cover no-repeat;
+        color: #4b2e05;
+      }
+      .header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 60px;
+        background: #a98247;
+        color: #fff;
+        z-index: 1001;
+        display: flex;
+        align-items: center;
+        box-shadow: 0 2px 8px rgba(155, 111, 31, 0.11);
+      }
+      .header-content {
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        padding: 0 2rem;
+        align-items: center;
+      }
+      .brand {
+        font-size: 1.35rem;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        color: #fffbe8;
+        font-family: "Georgia", "Times New Roman", Times, serif;
+        text-shadow: 0 1px 0 #f5deb3;
+      }
+      .user-info {
+        font-size: 1rem;
+        font-family: "Georgia", "Times New Roman", Times, serif;
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+      }
+      .header a {
+        color: #ffe7b1;
+        margin-left: 1rem;
+        text-decoration: none;
+        font-family: "Georgia", "Times New Roman", Times, serif;
+        font-weight: 500;
+      }
+      .logout-form {
+        display: inline-block;
+        margin: 0;
+        margin-left: 1rem;
+      }
+      .logout-form button {
+        background: linear-gradient(90deg, #b37836 60%, #c4903c 100%);
+        color: #fffbe8;
+        border: none;
+        border-radius: 5px;
+        padding: 0.36rem 1.05rem;
+        font-size: 1rem;
+        font-family: "Georgia", "Times New Roman", Times, serif;
+        font-weight: 500;
+        cursor: pointer;
+        transition: background 0.2s, color 0.2s, box-shadow 0.13s;
+        box-shadow: 0 1px 4px #e3b56b33;
+      }
+      .logout-form button:hover,
+      .logout-form button:focus {
+        background: linear-gradient(90deg, #c4903c 60%, #b37836 100%);
+        color: #fff6e0;
+        outline: none;
+      }
+      .sidebar {
+        position: fixed;
+        top: 60px;
+        left: 0;
+        width: 220px;
+        height: calc(100vh - 60px);
+        background: #f3e3c3;
+        color: #7a4810;
+        padding-top: 2rem;
+        z-index: 1000;
+        border-right: 1.5px solid #e8d7b5;
+        box-shadow: 2px 0 7px #ecd8ab33;
+      }
+      .sidebar nav ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+      .sidebar nav ul li {
+        margin: 1.2rem 0;
+      }
+      .sidebar nav ul li a,
+      .sidebar nav ul li button,
+      .sidebar nav ul li .sidebar-link-btn {
+        color: #7a4810;
+        text-decoration: none;
+        font-weight: 500;
+        font-size: 1.08rem;
+        padding: 0.8rem 1.2rem;
+        display: block;
+        border-radius: 6px;
+        transition: background 0.2s, color 0.2s;
+        font-family: "Georgia", "Times New Roman", Times, serif;
+        background: none;
+        border: none;
+        cursor: pointer;
+        text-align: left;
+      }
+      .sidebar nav ul li a:hover,
+      .sidebar nav ul li a.active,
+      .sidebar nav ul li button:hover,
+      .sidebar nav ul li .sidebar-link-btn:hover {
+        background: #ecd1a3;
+        color: #a98247;
+      }
+      .sidebar-section-title {
+        font-size: 1rem;
+        color: #b37836;
+        font-weight: 700;
+        margin: 1.8rem 0 0.4rem 1.2rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        font-family: "Georgia", "Times New Roman", Times, serif;
+      }
+      .main-content {
+        margin-left: 220px;
+        padding: 80px 2rem 2rem 2rem;
+        min-height: calc(100vh - 60px);
+        background: transparent;
+        transition: margin-left 0.2s;
+        font-family: "Georgia", "Times New Roman", Times, serif;
+      }
+      .messages {
+        margin-bottom: 1rem;
+      }
+      .message {
+        background: #ffe7b1;
+        color: #7a4810;
+        padding: 0.75rem 1rem;
+        margin-bottom: 0.5rem;
+        border-radius: 7px;
+        font-family: "Georgia", "Times New Roman", Times, serif;
+        box-shadow: 0 2px 7px #ecd8ab33;
+      }
+      .footer {
+        position: fixed;
+        left: 220px;
+        bottom: 0;
+        width: calc(100vw - 220px);
+        height: 40px;
+        background: #f3e3c3;
+        color: #7a4810;
+        text-align: center;
+        line-height: 40px;
+        font-size: 1.07rem;
+        z-index: 1002;
+        font-family: "Georgia", "Times New Roman", Times, serif;
+        border-top: 1px solid #e8d7b5;
+        box-shadow: 0 -1px 8px rgba(155, 111, 31, 0.05);
+      }
+      @media (max-width: 900px) {
+        .sidebar {
+          width: 60px;
+          padding-top: 1rem;
+        }
+        .sidebar nav ul li a,
+        .sidebar nav ul li button,
+        .sidebar nav ul li .sidebar-link-btn {
+          padding: 0.8rem 0.5rem;
+          font-size: 1.01rem;
+        }
+        .main-content {
+          margin-left: 60px;
+          padding-left: 1rem;
+          padding-right: 1rem;
+        }
+        .footer {
+          left: 60px;
+          width: calc(100vw - 60px);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="header">
+      <div class="header-content">
+        <span class="brand">YAYA Bookstore</span>
+        <span class="user-info">
+          {% if user.is_authenticated %} Hello, {{ user.username }}
+          <form class="logout-form" action="{% url 'logout' %}" method="post">
+            {% csrf_token %}
+            <button type="submit" title="Logout">Logout</button>
+          </form>
+          {% else %}
+          <a href="{% url 'login' %}">Login</a>
+          {% endif %}
+        </span>
+      </div>
+    </header>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <nav>
+        <ul>
+          <!-- Main Navigation -->
+          {% if request.user.is_staff %}
+          <h2>Admin Panel</h2>
+          <p>You are logged in as a staff member.</p>
+       
+              <li><a href="{% url 'admin:index' %}">Go to Admin Panel</a></li>          
+          {% else %}
+          <li><a href="{% url 'dashboard' %}">Dashboard</a></li>
+          <li><a href="{% url 'book-list' %}">Browse &amp; Order Books</a></li>
+          <li><a href="{% url 'author-list' %}">Authors</a></li>
+          <li><a href="{% url 'purchase-history' %}">Purchase History</a></li>
+          <li><a href="{% url 'customer-reports' %}">Reports</a></li>
+          <li><a href="{% url 'profile' %}">Profile</a></li>
+          {% endif %}
+          
+        </ul>
+      </nav>
+    </aside>
+    <!-- Main Content -->
+    <main class="main-content">
+      {% if messages %}
+      <div class="messages">
+        {% for message in messages %}
+        <div class="message {{ message.tags }}">{{ message }}</div>
+        {% endfor %}
+      </div>
+      {% endif %} {% block content %}{% endblock %}
+    </main>
+    <footer class="footer">
+      &copy; {{ year|default:2025 }} YAYA Second-hand Bookstore
+    </footer>
+  </body>
 </html>

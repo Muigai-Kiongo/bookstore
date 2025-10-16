@@ -1,0 +1,323 @@
+:root, :root[data-theme="dark"] {
+    --primary: #a98247 !important;
+    --secondary: #b37836 !important;
+    --accent: #c4903c !important;
+    --background: #fffaf4 !important;
+    --background-gradient: linear-gradient(120deg, #fff8e1 0%, #f8ecd7 100%) !important;
+    --foreground: #7a4810 !important;
+    --header-bg: #a98247 !important;
+    --header-fg: #fffbe8 !important;
+    --module-bg: #fffaf4 !important;
+    --module-border: #f2e0b7 !important;
+    --module-shadow: 0 3px 12px #ecd8ab33 !important;
+    --link-color: #b37836 !important;
+    --button-bg: linear-gradient(90deg, #b37836 60%, #c4903c 100%) !important;
+    --button-hover-bg: linear-gradient(90deg, #c4903c 60%, #b37836 100%) !important;
+    --table-header-bg: #fbeac2 !important;
+    --table-row-bg: #fffbe8 !important;
+    --table-row-alt-bg: #fff7e0 !important;
+    --table-row-selected-bg: #ffe7b1 !important;
+    --paginator-bg: #fffbe8 !important;
+    --paginator-fg: #a98247 !important;
+    --message-bg: #ffe7b1 !important;
+    --message-fg: #7a4810 !important;
+    --input-bg: #fffbe8 !important;
+    --input-fg: #7a4810 !important;
+    --input-border: #f2e0b7 !important;
+    --help-fg: #946328 !important;
+    --required-fg: #b31e1e !important;
+    color-scheme: light !important;
+}
+html, body, :root, :root[data-theme="dark"] {
+    color-scheme: light !important;
+    background: var(--background-gradient) !important;
+}
+
+html, body, input, select, textarea, .grp-content {
+    font-family: 'Georgia', 'Times New Roman', Times, serif !important;
+    background: var(--background-gradient) !important;
+    color: var(--foreground) !important;
+    
+}
+
+#container {
+    background: none !important;
+}
+#yaya-brand-header {
+    padding: 0.6em 0 0.6em 0;
+    text-align: left;
+}
+#site-name {
+    font-family: 'Georgia', 'Times New Roman', Times, serif !important;
+    color: var(--header-bg) !important;
+    font-size: 2rem;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    text-shadow: 0 1px 0 #f5deb3;
+    margin-bottom: 0;
+}
+.admin-subheader {
+    display: inline-block;
+    font-size: 0.75em;
+    background: #ffe7b1;
+    color: #a98247;
+    border-radius: 6px;
+    padding: 0.18em 0.6em;
+    margin-left: 1em;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    box-shadow: 0 1px 6px 0 #ecd8ab33;
+}
+/* Header */
+#header, #user-tools, .module h2, .grp-module h2, .grp-module caption {
+    background: var(--header-bg) !important;
+    color: var(--header-fg) !important;
+}
+#header {
+    border-bottom: 3px solid var(--secondary) !important;
+}
+#header h1, #site-name {
+    font-family: 'Georgia', 'Times New Roman', Times, serif !important;
+    color: var(--header-fg) !important;
+    text-shadow: 0 1px 0 #f5deb3;
+    letter-spacing: 1px;
+}
+
+/* Sidebar/Menu */
+#nav-sidebar, .nav-sidebar {
+    background: var(--table-row-bg) !important;
+    border-right: 2px solid var(--module-border) !important;
+}
+#nav-sidebar a, .nav-sidebar a {
+    color: var(--header-bg) !important;
+    font-weight: 600;
+    border-radius: 7px;
+    padding: 7px 14px;
+    margin: 2px 0;
+    transition: background 0.15s, color 0.15s;
+}
+#nav-sidebar a:focus, #nav-sidebar a:hover, .nav-sidebar a:focus, .nav-sidebar a:hover {
+    background: #ecd1a3 !important;
+    color: var(--secondary) !important;
+    text-decoration: none;
+}
+#nav-sidebar .current, .nav-sidebar .current {
+    background: var(--table-row-selected-bg) !important;
+    color: var(--foreground) !important;
+}
+
+/* Table & Change List Table */
+.change-list table, .grp-changelist-results, .results, .grp-table, .module table, .grp-module table {
+    background: var(--module-bg) !important;
+    border-radius: 12px !important;
+    border: 1.2px solid var(--module-border) !important;
+    box-shadow: var(--module-shadow) !important;
+    color: var(--foreground) !important;
+}
+
+.change-list table th, .results th, .grp-table th {
+    background: var(--table-header-bg) !important;
+    color: var(--secondary) !important;
+    font-weight: 700;
+    border-bottom: 2px solid var(--module-border) !important;
+}
+
+.change-list table td, .results td, .grp-table td {
+    background: var(--table-row-bg) !important;
+    color: var(--foreground) !important;
+    border-bottom: 1px solid var(--module-border) !important;
+}
+
+.change-list .row1, .results .row1, .grp-table .row1 {
+    background: var(--table-row-alt-bg) !important;
+}
+.change-list .row2, .results .row2, .grp-table .row2 {
+    background: var(--table-row-bg) !important;
+}
+.change-list .selected, .results .selected, .grp-table .selected {
+    background: var(--table-row-selected-bg) !important;
+}
+
+/* Forms, Labels, and Fieldsets */
+fieldset, .grp-module, .grp-content {
+    background: var(--module-bg) !important;
+    border-radius: 12px !important;
+    border: 1.2px solid var(--module-border) !important;
+    box-shadow: var(--module-shadow) !important;
+}
+fieldset legend, .grp-module h2, .grp-module caption {
+    color: var(--header-bg) !important;
+    font-size: 1.09rem !important;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+}
+label, .form-row label {
+    color: var(--secondary) !important;
+    font-weight: 600;
+    font-size: 1rem;
+}
+input, select, textarea {
+    border: 1.5px solid var(--input-border) !important;
+    background: var(--input-bg) !important;
+    color: var(--input-fg) !important;
+    border-radius: 6px !important;
+    padding: 6px 10px !important;
+    font-size: 1rem;
+    transition: border-color 0.18s;
+}
+input:focus, select:focus, textarea:focus {
+    border-color: var(--header-bg) !important;
+    background: var(--module-bg) !important;
+    outline: none !important;
+}
+
+/* Buttons & Actions */
+.button, input[type="submit"], input[type="button"], .default, .grp-button {
+    background: var(--button-bg, linear-gradient(90deg, #b37836 60%, #c4903c 100%)) !important;
+    color: #fffbe8 !important;
+    border: none !important;
+    border-radius: 7px !important;
+    padding: 10px 22px !important;
+    font-family: 'Georgia', 'Times New Roman', Times, serif !important;
+    font-weight: 600;
+    font-size: 1rem;
+    box-shadow: 0 1px 4px #e3b56b33 !important;
+    transition: background 0.2s, color 0.2s;
+    margin: 2px 0;
+    text-shadow: 0 1px 2px #a98247cc;
+}
+.button:hover, input[type="submit"]:hover, .default:hover, .grp-button:hover {
+    background: var(--button-hover-bg, linear-gradient(90deg, #c4903c 60%, #b37836 100%)) !important;
+    color: #fffbe8 !important;
+    text-shadow: 0 1px 2px #b37836cc;
+}
+a.button, a.default {
+    text-decoration: none !important;
+}
+.grp-button, .grp-button:visited {
+    color: #fffbe8 !important;
+}
+
+/* Pagination, Filters, and Search */
+p.paginator, .paginator, .grp-paginator {
+    background: var(--paginator-bg) !important;
+    color: var(--paginator-fg) !important;
+    border: 1.2px solid var(--module-border) !important;
+    border-radius: 6px !important;
+}
+.paginator a, .grp-paginator a {
+    color: var(--secondary) !important;
+    font-weight: 600;
+    border-radius: 5px;
+}
+.paginator a:hover, .grp-paginator a:hover {
+    background: #ecd1a3 !important;
+}
+#changelist-filter, .grp-filters {
+    background: var(--table-row-bg) !important;
+    border-radius: 8px !important;
+    border: 1.2px solid var(--module-border) !important;
+    margin-bottom: 1rem;
+    color: var(--foreground) !important;
+}
+#changelist-filter h2, .grp-filters h2 {
+    color: var(--secondary) !important;
+}
+#changelist-filter a, .grp-filters a {
+    color: var(--header-bg) !important;
+    font-weight: 500;
+    border-radius: 4px;
+    padding: 2px 8px;
+}
+#changelist-filter a:hover, .grp-filters a:hover {
+    background: #ecd1a3 !important;
+}
+
+/* Messages & Alerts */
+.messagelist, .grp-messagelist {
+    background: var(--message-bg) !important;
+    color: var(--message-fg) !important;
+    border-radius: 8px !important;
+    margin-bottom: 1.3rem !important;
+    box-shadow: 0 2px 7px #ecd8ab33 !important;
+    padding: 12px 18px !important;
+}
+ul.messagelist li {
+    color: var(--message-fg) !important;
+    font-weight: 600;
+}
+
+/* Inline Admin */
+.inline-group, .grp-inline {
+    background: var(--table-row-bg) !important;
+    border: 1.2px solid var(--module-border) !important;
+    border-radius: 8px !important;
+}
+.inline-group h2, .grp-inline h2 {
+    color: var(--header-bg) !important;
+}
+
+/* Icon and Status Coloring */
+.object-tools a, .grp-object-tools a, .addlink, .changelink, .deletelink, .viewlink {
+    background: var(--button-bg) !important;
+    color: var(--header-fg) !important;
+    border-radius: 5px !important;
+    font-weight: 600;
+    padding: 7px 15px !important;
+    text-decoration: none !important;
+    margin-right: 4px;
+    transition: background 0.18s;
+}
+.object-tools a:hover, .grp-object-tools a:hover {
+    background: var(--button-hover-bg) !important;
+}
+
+.addlink:before, .grp-add-handler:before {
+    content: "➕ ";
+}
+.changelink:before {
+    content: "✏️ ";
+}
+.deletelink:before {
+    content: "🗑️ ";
+}
+.viewlink:before {
+    content: "👁️ ";
+}
+a[title*="History"]:before {
+    content: "📜 ";
+}
+
+/* Miscellaneous */
+.required label, label.required, .form-row .required {
+    color: var(--required-fg) !important;
+}
+.help, .helptext, .grp-help {
+    color: var(--help-fg) !important;
+    font-style: italic;
+}
+select, input[type="checkbox"], input[type="radio"] {
+    accent-color: var(--secondary) !important;
+}
+
+/* --- Login page enhancements --- */
+#login-form, .login #container {
+    background: var(--module-bg) !important;
+    border-radius: 16px !important;
+    box-shadow: 0 2px 20px #ecd8ab33 !important;
+    border: 2px solid var(--module-border) !important;
+    padding: 2em 2em 1.5em 2em !important;
+}
+.login #container {
+    max-width: 430px !important;
+    margin: 2em auto 2em auto !important;
+}
+.login #container h1#site-name,
+.login #container .admin-subheader {
+    text-align: center !important;
+    margin: 0 !important;
+    font-size: 2.1rem !important;
+}
+.login .submit-row input[type="submit"] {
+    width: 100% !important;
+}

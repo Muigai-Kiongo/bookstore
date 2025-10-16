@@ -1,0 +1,153 @@
+{% extends 'base.html' %}
+{% block title %}Order Book - YAYA Bookstore{% endblock %}
+{% block content %}
+<style>
+    .order-container {
+        max-width: 500px;
+        margin: 1.9rem auto 0 auto;
+        background: #fffaf4;
+        border-radius: 14px;
+        box-shadow: 0 4px 18px #ecd8ab33;
+        border: 1.5px solid #f2e0b7;
+        padding: 2.1rem 2.1rem 1.6rem 2.1rem;
+        color: #7a4810;
+        font-family: 'Georgia', 'Times New Roman', Times, serif;
+    }
+    .order-title {
+        font-size: 1.38rem;
+        font-weight: 700;
+        color: #b37836;
+        margin-bottom: 1rem;
+        letter-spacing: 0.2px;
+    }
+    .order-book-meta {
+        font-size: 1.07rem;
+        color: #a98247;
+        margin-bottom: 0.95rem;
+        font-weight: 500;
+    }
+    .order-desc {
+        font-size: 1.01rem;
+        color: #946328;
+        margin-bottom: 1.1rem;
+        word-break: break-word;
+    }
+    .order-price {
+        font-size: 1.09rem;
+        font-weight: 600;
+        color: #b37836;
+        margin-bottom: 0.3rem;
+    }
+    .order-stock {
+        font-size: 1.01rem;
+        color: #7a4810;
+        margin-bottom: 1.1rem;
+    }
+    .order-error {
+        color: #b31e1e;
+        background: #fff7f7;
+        border-left: 3px solid #e36e42;
+        border-radius: 3px;
+        padding-left: 8px;
+        margin-bottom: 1rem;
+        font-size: 0.98em;
+        word-break: break-word;
+        font-family: 'Georgia', 'Times New Roman', Times, serif;
+    }
+    .order-form-group {
+        margin-bottom: 1.15rem;
+        display: flex;
+        flex-direction: column;
+    }
+    .order-form-group label {
+        font-weight: 500;
+        color: #946328;
+        margin-bottom: 0.12rem;
+    }
+    .order-form-group input[type="number"] {
+        width: 90px;
+        padding: 7px 7px;
+        border-radius: 5px;
+        border: 1px solid #e7d5b7;
+        font-size: 1rem;
+        background: #fffaf4;
+        color: #7a4810;
+        transition: border-color 0.2s, background 0.2s;
+        font-family: 'Georgia', 'Times New Roman', Times, serif;
+    }
+    .order-form-group input[type="number"]:focus {
+        border-color: #c4903c;
+        outline: none;
+        background: #f8ecd7;
+    }
+    .order-btn-row {
+        display: flex;
+        gap: 1rem;
+        margin-top: 1rem;
+    }
+    .order-btn {
+        background: linear-gradient(90deg, #b37836 60%, #c4903c 100%);
+        color: white;
+        padding: 11px 0;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 1.08rem;
+        font-weight: 600;
+        width: 100%;
+        transition: background 0.3s;
+        box-shadow: 0 1px 6px 0 rgba(169,130,71,0.11);
+        font-family: 'Georgia', 'Times New Roman', Times, serif;
+    }
+    .order-btn:hover {
+        background: linear-gradient(90deg, #c4903c 60%, #b37836 100%);
+    }
+    .order-back-btn {
+        background: linear-gradient(90deg, #a98247 60%, #ffe7b1 100%);
+        color: #7a4810;
+        font-weight: 600;
+        box-shadow: 0 1px 6px 0 rgba(169,130,71,0.09);
+    }
+    .order-back-btn:hover {
+        background: linear-gradient(90deg, #ffe7b1 60%, #a98247 100%);
+        color: #7a4810;
+    }
+    @media (max-width: 600px) {
+        .order-container { padding: 1.1rem 0.7rem 0.7rem 0.7rem; }
+        .order-title { font-size: 1.07rem; }
+    }
+</style>
+<div class="order-container">
+    <div class="order-title">Order Book</div>
+    <div class="order-book-meta">{{ book.title }}{% if book.author %} by {{ book.author }}{% endif %}</div>
+    <div class="order-desc">{{ book.description|truncatewords:25 }}</div>
+    <div class="order-price">Price: <span>KES {{ book.price }}</span></div>
+    <div class="order-stock">
+        {% if book.stock_quantity > 0 %}
+            In stock: {{ book.stock_quantity }}
+        {% else %}
+            <span style="color:#b31e1e; font-weight:600;">Out of stock</span>
+        {% endif %}
+    </div>
+    {% if error %}
+        <div class="order-error">{{ error }}</div>
+    {% endif %}
+    {% if book.stock_quantity > 0 %}
+        <form method="post">
+            {% csrf_token %}
+            <div class="order-form-group">
+                <label for="quantity">Quantity</label>
+                <input type="number" name="quantity" id="quantity" value="1" min="1" max="{{ book.stock_quantity }}">
+            </div>
+            <div class="order-btn-row">
+                <button type="submit" class="order-btn">Place Order</button>
+                <a href="{% url 'book-list' %}" class="order-btn order-back-btn" style="text-align:center;">Back to List</a>
+            </div>
+        </form>
+    {% else %}
+        <div class="order-btn-row">
+            <a href="{% url 'book-list' %}" class="order-btn order-back-btn" style="text-align:center;">Back to List</a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

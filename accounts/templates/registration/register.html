@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Register</title>
+    <style>
+        *, *::before, *::after { box-sizing: border-box; }
+        html, body {
+            height: 100%;
+            width: 100%;
+            overflow-x: hidden;
+        }
+        body {
+            font-family: 'Georgia', 'Times New Roman', Times, serif;
+            margin: 0;
+            min-height: 100vh;
+            min-width: 100vw;
+            display: grid;
+            place-items: center;
+            color: #4b2e05;
+            background:
+                linear-gradient(120deg, #fff8e1 0%, #f8ecd7 100%),
+                url("https://images.unsplash.com/photo-1516979187457-637abb4f9353?auto=format&fit=crop&w=1500&q=80") center/cover no-repeat;
+        }
+        main {
+            width: 96vw;
+            max-width: 370px;
+            min-width: 0;
+            padding: 1.3rem 0.9rem 1.1rem 0.9rem;
+            background: rgba(253, 244, 230, 0.97);
+            border-radius: 12px;
+            box-shadow: 0 4px 18px rgba(155, 111, 31, 0.13);
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            max-height: 98vh;
+            overflow: hidden;
+            border: 1.5px solid #d8c497;
+        }
+        h1.welcome-message {
+            font-size: 1.35rem;
+            font-weight: 600;
+            margin-bottom: 1.3rem;
+            color: #915c16;
+            letter-spacing: 1px;
+            text-shadow: 0 1px 0 #f5deb3;
+            width: 100%;
+            word-break: break-word;
+            font-family: 'Georgia', 'Times New Roman', Times, serif;
+        }
+        form {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        .form-fields {
+            flex: 1 1 auto;
+            overflow-y: auto;
+            max-height: 46vh;
+            margin-bottom: 1rem;
+        }
+        form h2 {
+            margin-bottom: 1rem;
+            font-weight: 600;
+            color: #7a4810;
+            width: 100%;
+            font-size: 1.13rem;
+            word-break: break-word;
+            font-family: 'Georgia', 'Times New Roman', Times, serif;
+        }
+        .field-group {
+            margin-bottom: 0.95rem;
+            text-align: left;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            flex-wrap: wrap;
+            box-sizing: border-box;
+        }
+        .field-group label {
+            display: block;
+            margin-bottom: 0.22rem;
+            font-weight: 500;
+            color: #946328;
+            width: 100%;
+            font-size: 1rem;
+            font-family: 'Georgia', 'Times New Roman', Times, serif;
+            word-break: break-word;
+        }
+        .field-group input,
+        .field-group select {
+            width: 100%;
+            min-width: 0;
+            padding: 0.46rem 0.65rem;
+            border: 1.5px solid #e7d5b7;
+            border-radius: 7px;
+            font-size: 1.05rem;
+            background: #fffaf4;
+            color: #4b2e05;
+            transition: border-color 0.3s;
+            box-sizing: border-box;
+            font-family: 'Georgia', 'Times New Roman', Times, serif;
+        }
+        .field-group input:focus,
+        .field-group select:focus {
+            border-color: #b88d46;
+            outline: none;
+            box-shadow: 0 0 7px #f2e0b7;
+        }
+        .field-error {
+            color: #cb5600;
+            font-size: 0.97rem;
+            margin-top: 0.18rem;
+            width: 100%;
+            word-break: break-word;
+            font-family: 'Georgia', 'Times New Roman', Times, serif;
+        }
+        .non-field-errors {
+            color: #cb5600;
+            background-color: #fff0e2;
+            border: 1px solid #cb5600;
+            padding: 0.65rem 0.7rem;
+            border-radius: 6px;
+            margin-bottom: 0.7rem;
+            text-align: left;
+            font-size: 0.98rem;
+            list-style-type: none;
+            width: 100%;
+            box-sizing: border-box;
+            word-break: break-word;
+            font-family: 'Georgia', 'Times New Roman', Times, serif;
+        }
+        form button {
+            width: 100%;
+            background: linear-gradient(90deg, #c4903c 60%, #b37836 100%);
+            color: white;
+            border: none;
+            padding: 0.7rem;
+            border-radius: 7px;
+            font-size: 1.15rem;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.23s, box-shadow 0.18s;
+            margin-bottom: 0.65rem;
+            min-width: 0;
+            box-sizing: border-box;
+            margin-top: 0.1rem;
+            font-family: 'Georgia', 'Times New Roman', Times, serif;
+            box-shadow: 0 2px 7px #e3b56b33;
+        }
+        form button:hover,
+        form button:focus {
+            background: linear-gradient(90deg, #b37836 60%, #c4903c 100%);
+            outline: none;
+        }
+        .extra-links {
+            margin-top: 0.3rem;
+            font-size: 0.93rem;
+            color: #885c19;
+            text-align: center;
+            width: 100%;
+            word-break: break-word;
+            font-family: 'Georgia', 'Times New Roman', Times, serif;
+        }
+        .extra-links a {
+            color: #c4903c;
+            margin-left: 0.25rem;
+            text-decoration: none;
+            font-weight: 500;
+            word-break: break-word;
+        }
+        .extra-links a:hover,
+        .extra-links a:focus {
+            text-decoration: underline;
+            outline: none;
+        }
+        @media (max-width: 450px) {
+            main { padding: 1rem 0.2rem; max-width: 98vw; }
+            .form-fields { max-height: 38vh; }
+            h1.welcome-message { font-size: 1.09rem; }
+        }
+    </style>
+</head>
+<body>
+    <main role="main" aria-labelledby="register-heading">
+        <h1 id="register-heading" class="welcome-message" aria-live="polite">
+            Welcome, create your account and join the warmth of our reading community!
+        </h1>
+        <form method="post" novalidate>
+            <h2>Register</h2>
+            {% csrf_token %}
+
+            {# Display non-field errors #}
+            {% if user_form.non_field_errors %}
+                <ul class="non-field-errors" role="alert" aria-live="assertive">
+                    {% for error in user_form.non_field_errors %}
+                        <li>{{ error }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+            {% if customer_form.non_field_errors %}
+                <ul class="non-field-errors" role="alert" aria-live="assertive">
+                    {% for error in customer_form.non_field_errors %}
+                        <li>{{ error }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+
+            <div class="form-fields">
+                {% for field in user_form %}
+                    <div class="field-group">
+                        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                        {{ field }}
+                        {% for error in field.errors %}
+                            <div class="field-error">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+                {% endfor %}
+                {% for field in customer_form %}
+                    <div class="field-group">
+                        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                        {{ field }}
+                        {% for error in field.errors %}
+                            <div class="field-error">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+                {% endfor %}
+            </div>
+
+            <button type="submit" aria-label="Submit registration form">Register</button>
+
+            <p class="extra-links">
+                Already have an Account?
+                <a href="{% url 'login' %}">Sign In</a>
+            </p>
+        </form>
+    </main>
+</body>
+</html>

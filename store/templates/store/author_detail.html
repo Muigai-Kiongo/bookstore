@@ -1,0 +1,91 @@
+{% extends 'base.html' %}
+{% block title %}Author: {{ author.name }} - YAYA Bookstore{% endblock %}
+{% block content %}
+<style>
+    .author-detail-container {
+        background: #fffaf4;
+        border-radius: 14px;
+        box-shadow: 0 4px 18px #ecd8ab33;
+        border: 1.5px solid #f2e0b7;
+        max-width: 480px;
+        margin: 0 auto;
+        padding: 2.1rem 2.1rem 1.6rem 2.1rem;
+        color: #7a4810;
+        font-family: 'Georgia', 'Times New Roman', Times, serif;
+        margin-top: 0.9rem;
+    }
+    .author-detail-title {
+        font-size: 1.45rem;
+        font-weight: 700;
+        color: #b37836;
+        margin-bottom: 0.5rem;
+        word-break: break-word;
+    }
+    .author-detail-contact {
+        font-size: 1.05rem;
+        color: #946328;
+        margin-bottom: 1.1rem;
+        word-break: break-word;
+    }
+    .author-books-title {
+        font-size: 1.09rem;
+        font-weight: 600;
+        color: #a98247;
+        margin-top: 1.5rem;
+        margin-bottom: 0.7rem;
+        letter-spacing: 0.2px;
+    }
+    .author-books-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        color: #7a4810;
+        font-size: 1.03rem;
+    }
+    .author-books-list li {
+        margin-bottom: 0.5rem;
+        word-break: break-word;
+    }
+    .author-back-link {
+        display: inline-block;
+        margin-top: 1.2rem;
+        background: linear-gradient(90deg, #a98247 60%, #ffe7b1 100%);
+        color: #7a4810;
+        padding: 0.54rem 1.3rem;
+        border-radius: 6px;
+        text-decoration: none;
+        font-family: 'Georgia', 'Times New Roman', Times, serif;
+        font-weight: 600;
+        font-size: 1.03rem;
+        box-shadow: 0 1px 3px #e3b56b33;
+        transition: background 0.18s;
+    }
+    .author-back-link:hover, .author-back-link:focus {
+        background: linear-gradient(90deg, #ffe7b1 60%, #a98247 100%);
+        color: #7a4810;
+        text-decoration: underline;
+    }
+    @media (max-width: 600px) {
+        .author-detail-container { padding: 1.1rem 0.7rem 0.7rem 0.7rem; }
+        .author-detail-title { font-size: 1.13rem; }
+    }
+</style>
+<div class="author-detail-container">
+    <div class="author-detail-title">{{ author.name }}</div>
+    <div class="author-detail-contact">
+        <strong>Contact:</strong> {{ author.contact|default:"N/A" }}
+    </div>
+    <div class="author-books-title">Books by {{ author.name }}:</div>
+    <ul class="author-books-list">
+        {% for book in author.book_set.all %}
+            <li>
+                <a href="{% url 'book-detail' book.pk %}" style="color:#b37836;">{{ book.title }}</a>
+                {% if book.genre %}<span style="color:#946328;"> ({{ book.genre }})</span>{% endif %}
+            </li>
+        {% empty %}
+            <li><em>No books listed for this author.</em></li>
+        {% endfor %}
+    </ul>
+    <a href="{% url 'author-list' %}" class="author-back-link">&larr; Back to Authors</a>
+</div>
+{% endblock %}

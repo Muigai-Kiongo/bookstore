@@ -1,0 +1,111 @@
+{% extends 'base.html' %}
+{% block title %}{% if form.instance.pk %}Edit Book{% else %}Add Book{% endif %} - YAYA Bookstore{% endblock %}
+{% block content %}
+<style>
+    .book-form-container {
+        max-width: 520px;
+        margin: 0 auto;
+        background: #fffaf4;
+        border-radius: 14px;
+        box-shadow: 0 4px 18px #ecd8ab33;
+        border: 1.5px solid #f2e0b7;
+        padding: 2.1rem 2.1rem 1.6rem 2.1rem;
+        color: #7a4810;
+        font-family: 'Georgia', 'Times New Roman', Times, serif;
+    }
+    .book-form-title {
+        font-size: 1.32rem;
+        font-weight: 700;
+        color: #b37836;
+        margin-bottom: 1.4rem;
+        letter-spacing: 0.3px;
+    }
+    .book-form-group {
+        margin-bottom: 1.2rem;
+    }
+    .book-form-group label {
+        font-weight: 500;
+        color: #946328;
+        margin-bottom: 0.27rem;
+        display: block;
+        font-family: 'Georgia', 'Times New Roman', Times, serif;
+    }
+    .book-form-group input,
+    .book-form-group select,
+    .book-form-group textarea {
+        width: 100%;
+        padding: 9px 7px;
+        border-radius: 5px;
+        border: 1px solid #e7d5b7;
+        font-size: 1rem;
+        background: #fffaf4;
+        color: #7a4810;
+        transition: border-color 0.2s, background 0.2s;
+        font-family: 'Georgia', 'Times New Roman', Times, serif;
+        box-sizing: border-box;
+    }
+    .book-form-group input:focus,
+    .book-form-group select:focus,
+    .book-form-group textarea:focus {
+        border-color: #c4903c;
+        outline: none;
+        background: #f8ecd7;
+    }
+    .book-form-errors {
+        color: #b31e1e;
+        background: #fff7f7;
+        border-left: 3px solid #e36e42;
+        border-radius: 3px;
+        padding: 0.6rem 0.7rem;
+        margin-bottom: 1rem;
+        font-size: 0.98em;
+        word-break: break-word;
+        font-family: 'Georgia', 'Times New Roman', Times, serif;
+    }
+    .book-form-btn {
+        background: linear-gradient(90deg, #b37836 60%, #c4903c 100%);
+        color: white;
+        padding: 12px 0;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 1.08rem;
+        font-weight: 600;
+        width: 100%;
+        transition: background 0.3s;
+        box-shadow: 0 1px 6px 0 rgba(169,130,71,0.11);
+        font-family: 'Georgia', 'Times New Roman', Times, serif;
+        margin-top: 1rem;
+        margin-bottom: 0.2rem;
+    }
+    .book-form-btn:hover {
+        background: linear-gradient(90deg, #c4903c 60%, #b37836 100%);
+    }
+</style>
+<div class="book-form-container">
+    <div class="book-form-title">
+        {% if form.instance.pk %}Edit Book{% else %}Add Book{% endif %}
+    </div>
+    <form method="post" novalidate>
+        {% csrf_token %}
+        {% if form.non_field_errors %}
+            <div class="book-form-errors">{{ form.non_field_errors }}</div>
+        {% endif %}
+        {% for field in form %}
+            <div class="book-form-group">
+                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+                {% if field.help_text %}
+                    <div class="form-text" style="font-size:0.93em;color:#b19a7f;">{{ field.help_text }}</div>
+                {% endif %}
+                {% for error in field.errors %}
+                    <div class="book-form-errors">{{ error }}</div>
+                {% endfor %}
+            </div>
+        {% endfor %}
+        <button type="submit" class="book-form-btn">
+            {% if form.instance.pk %}Save Changes{% else %}Add Book{% endif %}
+        </button>
+    </form>
+</div>
+{% endblock %}

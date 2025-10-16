@@ -1,251 +1,136 @@
 from django.db import models
-from django.core.validators import MinValueValidator, MaxValueValidator
-from django.core.mail import send_mail
-from django.conf import settings
 from django.contrib.auth.models import User
-from django.db.models import Sum
-from django.utils import timezone
-import uuid 
+
+class Author(models.Model):
+    name = models.CharField(max_length=100)
+    contact = models.CharField(max_length=100, blank=True)
+
+    def __str__(self):
+        return self.name
+
+class Genre(models.Model):
+    name = models.CharField(max_length=50)
+
+    def __str__(self):
+        return self.name
 
 class Supplier(models.Model):
-    """
-    Supplier Management: Tracks book suppliers.
-    """
     name = models.CharField(max_length=100)
-    contact_person = models.CharField(max_length=100, blank=True)
-    email = models.EmailField()
-    phone = models.CharField(max_length=15)
-    address = models.TextField(blank=True)
-    created_at = models.DateTimeField(auto_now_add=True)
-    updated_at = models.DateTimeField(auto_now=True)
+    contact = models.CharField(max_length=100)
+    email = models.EmailField(blank=True, null=True)
 
     def __str__(self):
         return self.name
-
-    class Meta:
-        verbose_name_plural = "Suppliers"
-
-
-class Customer(models.Model):
-    """
-    Customer Management: Stores customer details for engagement and loyalty.
-    Links to Django User for authentication if needed.
-    """
-    user = models.OneToOneField(User, on_delete=models.CASCADE, null=True, blank=True, related_name='customer_profile')
-    name = models.CharField(max_length=100)
-    email = models.EmailField(unique=True)
-    phone = models.CharField(max_length=15)
-    address = models.TextField(blank=True)
-    loyalty_points = models.PositiveIntegerField(default=0, help_text="Points earned from purchases (e.g., 10% of total)")
-    created_at = models.DateTimeField(auto_now_add=True)
-    updated_at = models.DateTimeField(auto_now=True)
-
-    def __str__(self):
-        return self.name
-
-    def add_points(self, points):
-        """
-        Method to add loyalty points after a sale.
-        """
-        self.loyalty_points += points
-        self.save()
-        # Optional: Send notification email
-        send_mail(
-            'Loyalty Points Update - YAYA Bookstore',
-            f'You earned {points} points! Total: {self.loyalty_points}',
-            settings.DEFAULT_FROM_EMAIL,
-            [self.email],
-            fail_silently=True,
-        )
-
-    class Meta:
-        verbose_name_plural = "Customers"
-
 
 class Book(models.Model):
-    """
-    Inventory Management: Core book entity with stock tracking.
-    """
-    GENRE_CHOICES = [
-        ('novel', 'Novel'),
-        ('self_help', 'Self-Help'),
-        ('academic', 'Academic'),
-        ('other', 'Other'),
-    ]
-
-    isbn = models.CharField(max_length=13, unique=True, primary_key=True, help_text="ISBN-13 format")
     title = models.CharField(max_length=200)
-    author = models.CharField(max_length=100)
-    genre = models.CharField(max_length=20, choices=GENRE_CHOICES, default='other')
-    price = models.DecimalField(
-        max_digits=10, 
-        decimal_places=2, 
-        validators=[MinValueValidator(0.01)], 
-        help_text="Price in KES"
-    )
-    stock_quantity = models.PositiveIntegerField(default=0, validators=[MinValueValidator(0)])
-    supplier = models.ForeignKey(
-        Supplier, 
-        on_delete=models.SET_NULL, 
-        null=True, 
-        blank=True, 
-        related_name='books_supplied'
-    )
-    image = models.ImageField(upload_to='books/', blank=True, null=True, help_text="Book cover image")
+    author = models.ForeignKey(Author, on_delete=models.SET_NULL, null=True)
+    genre = models.ForeignKey(Genre, on_delete=models.SET_NULL, null=True)
+    supplier = models.ForeignKey(Supplier, on_delete=models.SET_NULL, null=True, blank=True)
+    stock_quantity = models.PositiveIntegerField(default=0)
+    price = models.DecimalField(max_digits=8, decimal_places=2)
     description = models.TextField(blank=True)
-    created_at = models.DateTimeField(auto_now_add=True)
-    updated_at = models.DateTimeField(auto_now=True)
+    added_date = models.DateField(auto_now_add=True)
 
     def __str__(self):
-        return f"{self.title} by {self.author} (ISBN: {self.isbn})"
+        return self.title
 
-    @property
-    def is_low_stock(self):
-        """
-        Property to check low stock (threshold from proposal: <5).
-        """
-        return self.stock_quantity < 5
-
-    def update_stock(self, quantity_change):
-        """
-        Method to adjust stock (e.g., + for restock, - for sale).
-        Triggers alert if low.
-        """
-        self.stock_quantity += quantity_change
-        if quantity_change < 0:  # Sale
-            self.stock_quantity = max(0, self.stock_quantity)  # Prevent negative
-        self.save()
-        if self.is_low_stock:
-            # Create alert (see InventoryAlert model)
-            InventoryAlert.objects.get_or_create(book=self)
-            # Optional: Send email to manager
-            send_mail(
-                'Low Stock Alert - YAYA Bookstore',
-                f'Book "{self.title}" is low on stock: {self.stock_quantity} left. Restock needed.',
-                settings.DEFAULT_FROM_EMAIL,
-                ['manager@yayabookstore.com'],  # Replace with actual manager email
-                fail_silently=True,
-            )
-
-    class Meta:
-        verbose_name_plural = "Books"
-        ordering = ['title']
-
-
-class InventoryAlert(models.Model):
-    """
-    Inventory Management: Logs low-stock alerts for reporting.
-    """
-    book = models.ForeignKey(Book, on_delete=models.CASCADE, related_name='alerts')
-    alert_date = models.DateTimeField(auto_now_add=True)
-    resolved = models.BooleanField(default=False, help_text="Marked resolved after restock")
-    message = models.TextField(default="Low stock alert: Restock needed.", blank=True)
+class Customer(models.Model):
+    user = models.OneToOneField(User, on_delete=models.CASCADE)
+    contact = models.CharField(max_length=100, blank=True)
+    loyalty_points = models.IntegerField(default=0)
 
     def __str__(self):
-        return f"Alert for {self.book.title} on {self.alert_date}"
+        return self.user.username
 
-    class Meta:
-        verbose_name_plural = "Inventory Alerts"
-        ordering = ['-alert_date']
+class Staff(models.Model):
+    user = models.OneToOneField(User, on_delete=models.CASCADE)
+    ROLE_CHOICES = [
+        ('ADMIN', 'Admin'),
+        ('STOCK', 'Stock Manager'),
+        ('SALES', 'Sales Staff'),
+    ]
+    role = models.CharField(max_length=10, choices=ROLE_CHOICES)
 
+    def __str__(self):
+        return f"{self.user.username} ({self.role})"
 
 class Sale(models.Model):
-    """
-    Sales Management: Tracks sales transactions.
-    """
-    STATUS_CHOICES = [
-        ('pending', 'Pending'),
-        ('completed', 'Completed'),
-        ('cancelled', 'Cancelled'),
-    ]
-
-    customer = models.ForeignKey(
-        Customer, 
-        on_delete=models.SET_NULL, 
-        null=True, 
-        blank=True, 
-        related_name='sales'
-    )
+    customer = models.ForeignKey(Customer, on_delete=models.SET_NULL, null=True, blank=True)
+    staff = models.ForeignKey(Staff, on_delete=models.SET_NULL, null=True, blank=True)
     sale_date = models.DateTimeField(auto_now_add=True)
-    total_amount = models.DecimalField(max_digits=10, decimal_places=2, validators=[MinValueValidator(0.01)])
-    status = models.CharField(max_length=20, choices=STATUS_CHOICES, default='pending')
-    receipt_number = models.CharField(
-        max_length=50, 
-        unique=True, 
-        blank=True, 
-        help_text="Auto-generated if empty"
-    )
-    notes = models.TextField(blank=True, help_text="E.g., cash payment, M-Pesa ref")
-
-    def save(self, *args, **kwargs):
-        if not self.receipt_number:
-            self.receipt_number = f"YAYA-{uuid.uuid4().hex[:8].upper()}"  # e.g., YAYA-ABC123DE
-        super().save(*args, **kwargs)
+    total_amount = models.DecimalField(max_digits=10, decimal_places=2)
+    payment_status = models.CharField(max_length=20, default='PENDING')
 
     def __str__(self):
-        return f"Sale #{self.id} - {self.receipt_number} ({self.status})"
-
-    @property
-    def item_count(self):
-        return self.items.count()
-
-    def calculate_total(self):
-        """
-        Recalculate total from items (call after adding items).
-        """
-        total = self.items.aggregate(total=Sum('subtotal'))['total'] or 0
-        self.total_amount = total
-        self.save()
-        return total
-
-    class Meta:
-        verbose_name_plural = "Sales"
-        ordering = ['-sale_date']
-
+        return f"Sale #{self.pk} - {self.sale_date}"
 
 class SaleItem(models.Model):
-    """
-    Sales Management: Junction table for books in a sale (M:M).
-    """
-    sale = models.ForeignKey(Sale, on_delete=models.CASCADE, related_name='items')
-    book = models.ForeignKey(Book, on_delete=models.CASCADE, related_name='sale_items')
-    quantity = models.PositiveIntegerField(validators=[MinValueValidator(1)])
-    price_per_unit = models.DecimalField(
-        max_digits=10, 
-        decimal_places=2, 
-        help_text="Price at time of sale (snapshot)"
-    )
+    sale = models.ForeignKey(Sale, related_name='items', on_delete=models.CASCADE)
+    book = models.ForeignKey(Book, on_delete=models.PROTECT)
+    quantity = models.PositiveIntegerField()
+    price = models.DecimalField(max_digits=8, decimal_places=2)
 
     def __str__(self):
-        return f"{self.quantity}x {self.book.title} in Sale #{self.sale.id}"
+        return f"{self.book.title} x{self.quantity}"
 
-    @property
-    def subtotal(self):
-        """
-        Property for line total.
-        """
-        return self.quantity * self.price_per_unit
+class InventoryChange(models.Model):
+    CHANGE_CHOICES = [
+        ('ADD', 'Added'),
+        ('REMOVE', 'Removed'),
+        ('SALE', 'Sold'),
+        ('RESTOCK', 'Restocked'),
+    ]
+    book = models.ForeignKey(Book, on_delete=models.CASCADE)
+    date = models.DateTimeField(auto_now_add=True)
+    change_type = models.CharField(max_length=10, choices=CHANGE_CHOICES)
+    quantity = models.IntegerField()
+    staff = models.ForeignKey(Staff, on_delete=models.SET_NULL, null=True, blank=True)
+    notes = models.TextField(blank=True)
 
-    def save(self, *args, **kwargs):
-        super().save(*args, **kwargs)
-        # Update book stock after save
-        self.book.update_stock(-self.quantity)
-        # Add loyalty points to customer (10% of subtotal, per proposal)
-        if self.sale.customer:
-            points = int(self.subtotal * 0.1)
-            self.sale.customer.add_points(points)
-        # Recalculate sale total
-        self.sale.calculate_total()
-        # Optional: Send confirmation email
-        if self.sale.status == 'completed':
-            send_mail(
-                'Purchase Confirmation - YAYA Bookstore',
-                f'Thank you for your purchase! Receipt: {self.sale.receipt_number}. Total: KES {self.sale.total_amount}.',
-                settings.DEFAULT_FROM_EMAIL,
-                [self.sale.customer.email] if self.sale.customer else [],
-                fail_silently=True,
-            )
+    def __str__(self):
+        return f"{self.change_type} {self.quantity} [{self.book.title}]"
 
-    class Meta:
-        verbose_name_plural = "Sale Items"
-        unique_together = ['sale', 'book']  # Prevent duplicate books in one sale
+class Transaction(models.Model):
+    sale = models.OneToOneField(Sale, on_delete=models.CASCADE)
+    payment_type = models.CharField(max_length=50)
+    amount = models.DecimalField(max_digits=10, decimal_places=2)
+    status = models.CharField(max_length=20, default='SUCCESS')
+    transaction_date = models.DateTimeField(auto_now_add=True)
+    ref_number = models.CharField(max_length=100, blank=True)
+
+    def __str__(self):
+        return f"Txn {self.ref_number} ({self.status})"
+
+class BookDonation(models.Model):
+    customer = models.ForeignKey(Customer, on_delete=models.SET_NULL, null=True)
+    book = models.ForeignKey(Book, on_delete=models.SET_NULL, null=True)
+    date = models.DateField(auto_now_add=True)
+    notes = models.TextField(blank=True)
+
+class Feedback(models.Model):
+    customer = models.ForeignKey(Customer, on_delete=models.SET_NULL, null=True)
+    book = models.ForeignKey(Book, on_delete=models.SET_NULL, null=True, blank=True)
+    comment = models.TextField()
+    rating = models.PositiveSmallIntegerField(default=5)
+    date = models.DateField(auto_now_add=True)
+
+    def __str__(self):
+        return f"Feedback {self.rating} by {self.customer}"
+
+
+
+class Notification(models.Model):
+    customer = models.ForeignKey(Customer, on_delete=models.CASCADE, related_name='notifications')
+    message = models.TextField()
+    created_at = models.DateTimeField(auto_now_add=True)
+    read = models.BooleanField(default=False)
+    url = models.URLField(blank=True, null=True)  # link to relevant action
+
+    def __str__(self):
+        return f"Notification for {self.customer.user.username}: {self.message[:40]}..."
+
+class Wishlist(models.Model):
+    customer = models.ForeignKey(Customer, on_delete=models.CASCADE)
+    book = models.ForeignKey(Book, on_delete=models.CASCADE)
+    added_at = models.DateTimeField(auto_now_add=True)

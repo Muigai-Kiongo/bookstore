@@ -1,0 +1,99 @@
+{% extends 'base.html' %}
+{% block title %}Authors - YAYA Bookstore{% endblock %}
+{% block content %}
+<style>
+    .author-list-heading {
+        font-size: 1.55rem;
+        color: #a98247;
+        margin-bottom: 1.2rem;
+        font-family: 'Georgia', 'Times New Roman', Times, serif;
+        font-weight: 700;
+        letter-spacing: 0.4px;
+    }
+    .author-list-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 1.4rem;
+        margin-bottom: 2rem;
+    }
+    .author-card {
+        background: #fffaf4;
+        border-radius: 11px;
+        padding: 1.1rem 1.1rem 0.7rem 1.1rem;
+        box-shadow: 0 3px 12px #ecd8ab33;
+        border: 1.2px solid #f2e0b7;
+        color: #7a4810;
+        font-family: 'Georgia', 'Times New Roman', Times, serif;
+        transition: box-shadow 0.18s, border-color 0.19s;
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        min-width: 0;
+    }
+    .author-card:hover, .author-card:focus-within {
+        box-shadow: 0 4px 18px #d6c09655;
+        border-color: #c4903c;
+    }
+    .author-name {
+        font-size: 1.13rem;
+        font-weight: 600;
+        color: #b37836;
+        margin-bottom: 0.2rem;
+        word-break: break-word;
+    }
+    .author-contact {
+        font-size: 0.99rem;
+        color: #946328;
+        margin-bottom: 0.08rem;
+        word-break: break-word;
+    }
+    .author-card-actions {
+        margin-top: 0.7rem;
+        display: flex;
+        gap: 0.7rem;
+    }
+    .author-link-btn {
+        background: linear-gradient(90deg, #b37836 60%, #c4903c 100%);
+        color: white;
+        border: none;
+        border-radius: 6px;
+        padding: 7px 0;
+        font-size: 1.01rem;
+        font-family: 'Georgia', 'Times New Roman', Times, serif;
+        width: 100%;
+        font-weight: 600;
+        cursor: pointer;
+        text-decoration: none;
+        text-align: center;
+        box-shadow: 0 1px 3px #e3b56b33;
+        transition: background 0.18s;
+        display: block;
+    }
+    .author-link-btn:hover, .author-link-btn:focus {
+        background: linear-gradient(90deg, #c4903c 60%, #b37836 100%);
+        color: #fffbe8;
+    }
+    @media (max-width: 700px) {
+        .author-list-heading { font-size: 1.03rem; }
+        .author-list-container { gap: 0.7rem; }
+        .author-card { padding: 0.7rem 0.5rem 0.4rem 0.5rem; }
+    }
+</style>
+
+<h1 class="author-list-heading">Authors</h1>
+<div class="author-list-container">
+    {% for author in authors %}
+        <div class="author-card">
+            <div class="author-name">{{ author.name }}</div>
+            <div class="author-contact">{{ author.contact }}</div>
+            <div class="author-card-actions">
+                <a href="{% url 'author-detail' author.pk %}" class="author-link-btn">View Details</a>
+            </div>
+        </div>
+    {% empty %}
+        <div style="grid-column: 1/-1; text-align: center; color:#b37836; font-size:1.1rem; margin-top:2rem;">
+            No authors available at the moment.
+        </div>
+    {% endfor %}
+</div>
+{% endblock %}
